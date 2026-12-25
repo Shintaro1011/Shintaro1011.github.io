@@ -795,7 +795,11 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
   // ---------- passing the record between the Claude version and the home-screen version ----------
   const OTHER = onDevice ? "Claude版" : "ホーム画面版";
   const HO_ERR = {
-    unread: "記録の文字を読み取れませんでした。相手側で「記録をコピー」を押してから、もう一度貼り付けてください。",
+    unread: "記録を読み取れませんでした。",
+    empty: "枠が空です。枠を長押しして「ペースト」を選んでください。",
+    other: `貼り付けた文字は記録ではないようです。${OTHER}で「記録をコピー」を押してから、もう一度貼り付けてください。`,
+    short: "貼り付けた記録が途中で切れています。もう一度コピーして貼り付けてください。",
+    broken: "記録の文字を読み取れませんでした。この画面の写真をClaudeに見せてください。",
     sameSide: `これは${OTHER}の記録ではありません。${OTHER}でコピーした記録を貼り付けてください。`,
     already: "この記録は、もう受け取っています。",
     old: "前に受け取ったものより古い記録です。もう一度コピーし直してください。",
@@ -824,7 +828,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     return page("記録の受け渡し", `<p>${onDevice ? "Claude版と、このホーム画面版" : "このClaude版と、ホーム画面版（電波なしで開ける版）"}の記録を合わせます。</p>${note}
       <div class="card col"><strong class="h" style="font-size:17px">${OTHER}へ渡す</strong><p class="note">記録をコピーして、${OTHER}の「記録の受け渡し」に貼り付けます。</p>
         <button class="btn go" id="hoCopy" ${ho.text ? "" : "disabled"}>記録をコピー</button></div>
-      <div class="card col"><strong class="h" style="font-size:17px">${OTHER}から受け取る</strong><p class="note">${OTHER}で「記録をコピー」を押してから、下の枠を長押しして「ペースト」を選びます。</p>
+      <div class="card col"><strong class="h" style="font-size:17px">${OTHER}から受け取る</strong><p class="note">${OTHER}で「記録をコピー」を押してから、下の枠を長押しして「ペースト」を選びます。貼ると中身が出ます。</p>
         <textarea id="hoIn" rows="3" aria-label="受け取る記録" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
         <button class="btn" id="hoCheck">中身を確かめる</button></div>`);
   }
@@ -841,17 +845,17 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     const ok = await copyText(ho.text);
     if (!ok) return hoSay("コピーできませんでした。もう一度押してください。", true);
     if (!handover.sent(ho.code)) return hoSay(HO_ERR.full, true);
-    hoSay(`コピーしました。${OTHER}で貼り付けてください。`);
+    hoSay(`コピーしました（${ho.text.length}文字）。${OTHER}で貼り付けてください。`);
   }
   async function checkRecord() {
     const code = await unpack(document.getElementById("hoIn")?.value);
-    if (!code) return hoSay(HO_ERR.unread, true);
+    if (code.error) return hoSay(HO_ERR[code.error] + (code.detail ? `（${code.detail}）` : ""), true);
     if (onDevice !== (code.from === "claude")) return hoSay(HO_ERR.sameSide, true);
     ho.incoming = code; ho.note = ""; render(); window.scrollTo(0, 0);
   }
   function receiveRecord() {
     let r;
-    try { r = handover.receive(S, ho.incoming); } catch { r = { error: "unread" }; }
+    try { r = handover.receive(S, ho.incoming); } catch (e) { ho.incoming = null; return hoSay(`${HO_ERR.unread}（${String(e?.message || e).slice(0, 80)}）`, true); }
     ho.incoming = null;
     if (r.error) return hoSay(HO_ERR[r.error], true);
     S = r.state;
@@ -1386,6 +1390,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     on("toHandover", openHandover);
     on("hoCopy", copyRecord);
     on("hoCheck", checkRecord);
+    const hoIn = document.getElementById("hoIn"); if (hoIn) hoIn.onpaste = () => setTimeout(checkRecord, 50); // no second tap needed
     on("hoYes", receiveRecord);
     on("hoNo", () => { ho.incoming = null; render(); });
     on("toSettings", () => { view = { screen: "settings" }; render(); });

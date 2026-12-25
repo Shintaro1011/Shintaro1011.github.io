@@ -4,7 +4,7 @@
 // The hub only notes that number, in its save (state.links), so any device using the Claude version can receive.
 import { mergeStates } from "./merge.js";
 import { newState, upgrade } from "./save.js";
-const KEY = "kihonRpgHandover", MARK = "KRPG1:", MAX_BASES = 4;
+const KEY = "kihonRpgHandover", MARK = "KRPG2:", MAX_BASES = 4;
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
 export function createHandover({ storage, device }) {
@@ -64,17 +64,25 @@ export async function pack(code) {
   if (typeof CompressionStream === "function") { bytes = await through(bytes, new CompressionStream("gzip")); kind = "z"; }
   let s = "";
   for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return MARK + kind + btoa(s);
+  const body = btoa(s);
+  return `${MARK}${kind}:${body.length}:${body}`; // the length tells a text that was cut off
 }
+// -> what pack() was given, or { error: "empty" | "other" | "short" | "broken", detail }
 export async function unpack(text) {
+  const t = String(text ?? "").replace(/\s+/g, "");
+  if (!t) return { error: "empty", detail: "" };
+  // The last one, should it have been pasted twice. KRPG1 (first release) had no length.
+  const at = Math.max(t.lastIndexOf(MARK), t.lastIndexOf("KRPG1:"));
+  if (at < 0) return { error: "other", detail: `${t.length}文字・${t.slice(0, 12)}` };
+  const m = t.slice(at).match(/^KRPG(?:2:([pz]):(\d+):|1:([pz]))([A-Za-z0-9+/=]*)/);
+  const got = m ? m[4].length : 0, want = m && m[2] ? Number(m[2]) : got;
+  if (!m || got < want) return { error: "short", detail: `${got}/${want || "?"}文字` };
   try {
-    const t = String(text).replace(/\s+/g, "");
-    if (!t.startsWith(MARK)) return null;
-    let bytes = Uint8Array.from(atob(t.slice(MARK.length + 1)), (c) => c.charCodeAt(0));
-    if (t[MARK.length] === "z") bytes = await through(bytes, new DecompressionStream("gzip"));
+    let bytes = Uint8Array.from(atob(m[4].slice(0, want)), (c) => c.charCodeAt(0));
+    if ((m[1] || m[3]) === "z") bytes = await through(bytes, new DecompressionStream("gzip"));
     const c = JSON.parse(new TextDecoder().decode(bytes));
     const ok = typeof c.from === "string" && Number.isFinite(c.state?.player?.level) && (c.from === "claude" || (Number.isFinite(c.n) && Array.isArray(c.bases)));
-    return ok ? c : null;
-  } catch { return null; }
+    return ok ? c : { error: "broken", detail: "中身" };
+  } catch (e) { return { error: "broken", detail: `${got}文字・${String(e?.message || e).slice(0, 80)}` }; }
 }
 export const summary = (s) => ({ level: Number(s.player.level), streak: Number(s.streak?.count) || 0, answered: Object.values(s.records || {}).reduce((a, r) => a + (Number(r.answered) || 0), 0), at: Number(s.updatedAt) || 0 });
