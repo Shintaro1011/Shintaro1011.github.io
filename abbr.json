@@ -1,0 +1,1230 @@
+{
+"abbr": {
+"CPU": [
+{
+"full": "Central Processing Unit",
+"ja": "中央処理装置"
+}
+],
+"GPU": [
+{
+"full": "Graphics Processing Unit",
+"ja": "画像処理用のプロセッサ"
+}
+],
+"FPGA": [
+{
+"full": "Field Programmable Gate Array",
+"ja": "あとから回路を書き換えられる半導体"
+}
+],
+"TPM": [
+{
+"full": "Trusted Platform Module",
+"ja": "鍵などを安全に守るセキュリティチップ"
+}
+],
+"DRAM": [
+{
+"full": "Dynamic Random Access Memory",
+"ja": "リフレッシュが必要な、主記憶用のメモリ"
+}
+],
+"SRAM": [
+{
+"full": "Static Random Access Memory",
+"ja": "リフレッシュ不要で速い、キャッシュ用のメモリ"
+}
+],
+"ROM": [
+{
+"full": "Read Only Memory",
+"ja": "読み出し専用メモリ"
+}
+],
+"DMA": [
+{
+"full": "Direct Memory Access",
+"ja": "CPUを通さずに主記憶と装置が直接データをやり取りする方式"
+}
+],
+"ECC": [
+{
+"full": "Elliptic Curve Cryptography",
+"ja": "楕円曲線暗号",
+"when": "楕円"
+},
+{
+"full": "Error Correcting Code",
+"ja": "誤り訂正符号"
+}
+],
+"BCD": [
+{
+"full": "Binary Coded Decimal",
+"ja": "2進化10進数"
+}
+],
+"ASCII": [
+{
+"full": "American Standard Code for Information Interchange",
+"ja": "英数字の文字コード"
+}
+],
+"NaN": [
+{
+"full": "Not a Number",
+"ja": "数ではない値"
+}
+],
+"CPI": [
+{
+"full": "Cycles Per Instruction",
+"ja": "1命令あたりのクロック数"
+}
+],
+"MIPS": [
+{
+"full": "Million Instructions Per Second",
+"ja": "1秒間に実行できる命令の数（百万単位）"
+}
+],
+"TPS": [
+{
+"full": "Transactions Per Second",
+"ja": "1秒間に処理できるトランザクションの数"
+}
+],
+"BPS": [
+{
+"full": "Bits Per Second",
+"ja": "1秒間に送れるビット数"
+}
+],
+"GHz": [
+{
+"full": "Giga Hertz",
+"ja": "ギガヘルツ。1秒間に10億回"
+}
+],
+"MHz": [
+{
+"full": "Mega Hertz",
+"ja": "メガヘルツ。1秒間に100万回"
+}
+],
+"MTBF": [
+{
+"full": "Mean Time Between Failures",
+"ja": "平均故障間隔"
+}
+],
+"MTTR": [
+{
+"full": "Mean Time To Repair",
+"ja": "平均修復時間"
+}
+],
+"FIFO": [
+{
+"full": "First In, First Out",
+"ja": "先入れ先出し"
+}
+],
+"LIFO": [
+{
+"full": "Last In, First Out",
+"ja": "後入れ先出し"
+}
+],
+"OS": [
+{
+"full": "Operating System",
+"ja": "基本ソフトウェア"
+}
+],
+"PC": [
+{
+"full": "Personal Computer",
+"ja": "パソコン"
+}
+],
+"GUI": [
+{
+"full": "Graphical User Interface",
+"ja": "画面のボタンなどで操作する方式"
+}
+],
+"USB": [
+{
+"full": "Universal Serial Bus",
+"ja": "機器をつなぐ規格"
+}
+],
+"UPS": [
+{
+"full": "Uninterruptible Power Supply",
+"ja": "無停電電源装置"
+}
+],
+"DVD": [
+{
+"full": "Digital Versatile Disc",
+"ja": "光ディスクの一種"
+}
+],
+"CG": [
+{
+"full": "Computer Graphics",
+"ja": "コンピュータで作る画像"
+}
+],
+"JPEG": [
+{
+"full": "Joint Photographic Experts Group",
+"ja": "静止画の圧縮形式（作った団体の名前）"
+}
+],
+"MPEG": [
+{
+"full": "Moving Picture Experts Group",
+"ja": "動画の圧縮形式（作った団体の名前）"
+}
+],
+"PID": [
+{
+"full": "Proportional-Integral-Derivative",
+"ja": "比例・積分・微分による制御"
+}
+],
+"PLC": [
+{
+"full": "Programmable Logic Controller",
+"ja": "機械を制御する装置",
+"when": "プログラマブル"
+},
+{
+"full": "Power Line Communication",
+"ja": "電力線通信"
+}
+],
+"AI": [
+{
+"full": "Artificial Intelligence",
+"ja": "人工知能"
+}
+],
+"IoT": [
+{
+"full": "Internet of Things",
+"ja": "モノのインターネット"
+}
+],
+"IT": [
+{
+"full": "Information Technology",
+"ja": "情報技術"
+}
+],
+"ICT": [
+{
+"full": "Information and Communication Technology",
+"ja": "情報通信技術"
+}
+],
+"ID": [
+{
+"full": "Identifier",
+"ja": "識別子。だれ・どれかを見分ける番号や名前"
+}
+],
+"UML": [
+{
+"full": "Unified Modeling Language",
+"ja": "設計図を描くための統一表記法"
+}
+],
+"RPA": [
+{
+"full": "Robotic Process Automation",
+"ja": "パソコンの定型作業をソフトのロボットで自動化すること"
+}
+],
+"IaaS": [
+{
+"full": "Infrastructure as a Service",
+"ja": "サーバなどの基盤を借りるクラウド"
+}
+],
+"PaaS": [
+{
+"full": "Platform as a Service",
+"ja": "開発・実行の土台（OSやミドルウェア）を借りるクラウド"
+}
+],
+"SaaS": [
+{
+"full": "Software as a Service",
+"ja": "アプリをそのまま借りるクラウド"
+}
+],
+"VDI": [
+{
+"full": "Virtual Desktop Infrastructure",
+"ja": "仮想デスクトップ"
+}
+],
+"XOR": [
+{
+"full": "eXclusive OR",
+"ja": "排他的論理和"
+}
+],
+"NAND": [
+{
+"full": "Not AND",
+"ja": "否定論理積"
+}
+],
+"NOR": [
+{
+"full": "Not OR",
+"ja": "否定論理和"
+}
+],
+"MOD": [
+{
+"full": "Modulo",
+"ja": "割り算の余り"
+}
+],
+"SQL": [
+{
+"full": "Structured Query Language",
+"ja": "データベースを操作する言語"
+}
+],
+"DBMS": [
+{
+"full": "DataBase Management System",
+"ja": "データベース管理システム"
+}
+],
+"RDBMS": [
+{
+"full": "Relational DataBase Management System",
+"ja": "関係データベース管理システム"
+}
+],
+"ACID": [
+{
+"full": "Atomicity, Consistency, Isolation, Durability",
+"ja": "原子性・一貫性・独立性・耐久性"
+}
+],
+"ASC": [
+{
+"full": "ASCending",
+"ja": "昇順（小さい順）"
+}
+],
+"DESC": [
+{
+"full": "DESCending",
+"ja": "降順（大きい順）"
+}
+],
+"AVG": [
+{
+"full": "AVeraGe",
+"ja": "平均"
+}
+],
+"MAX": [
+{
+"full": "MAXimum",
+"ja": "最大値"
+}
+],
+"MIN": [
+{
+"full": "MINimum",
+"ja": "最小値"
+}
+],
+"CHAR": [
+{
+"full": "CHARacter",
+"ja": "固定長の文字列型"
+}
+],
+"VARCHAR": [
+{
+"full": "VARiable CHARacter",
+"ja": "可変長の文字列型"
+}
+],
+"INT": [
+{
+"full": "INTeger",
+"ja": "整数型"
+}
+],
+"LAN": [
+{
+"full": "Local Area Network",
+"ja": "建物の中などの狭い範囲のネットワーク"
+}
+],
+"WAN": [
+{
+"full": "Wide Area Network",
+"ja": "離れた拠点を結ぶ広い範囲のネットワーク"
+}
+],
+"VLAN": [
+{
+"full": "Virtual LAN",
+"ja": "仮想的に分けたLAN"
+}
+],
+"PAN": [
+{
+"full": "Personal Area Network",
+"ja": "身の回りの機器どうしの近距離ネットワーク"
+}
+],
+"VPN": [
+{
+"full": "Virtual Private Network",
+"ja": "仮想的な専用線"
+}
+],
+"OSI": [
+{
+"full": "Open Systems Interconnection",
+"ja": "通信の役割を7つの層に分けたモデル"
+}
+],
+"IP": [
+{
+"full": "Internet Protocol",
+"ja": "IPアドレスで宛先へ届ける約束ごと"
+}
+],
+"IPv4": [
+{
+"full": "Internet Protocol version 4",
+"ja": "32ビットのIPアドレスを使う版"
+}
+],
+"IPv6": [
+{
+"full": "Internet Protocol version 6",
+"ja": "128ビットのIPアドレスを使う版"
+}
+],
+"TCP": [
+{
+"full": "Transmission Control Protocol",
+"ja": "確実に届けるための通信の約束ごと"
+}
+],
+"UDP": [
+{
+"full": "User Datagram Protocol",
+"ja": "確認をせず速く送る通信の約束ごと"
+}
+],
+"MAC": [
+{
+"full": "Message Authentication Code",
+"ja": "メッセージ認証符号",
+"when": "メッセージ認証"
+},
+{
+"full": "Media Access Control",
+"ja": "MACアドレス（機器ごとに決まった番号）のMAC"
+}
+],
+"ARP": [
+{
+"full": "Address Resolution Protocol",
+"ja": "IPアドレスからMACアドレスを調べる"
+}
+],
+"ICMP": [
+{
+"full": "Internet Control Message Protocol",
+"ja": "通信のエラーや確認を伝える（pingなど）"
+}
+],
+"DNS": [
+{
+"full": "Domain Name System",
+"ja": "ドメイン名とIPアドレスを対応付ける"
+}
+],
+"DHCP": [
+{
+"full": "Dynamic Host Configuration Protocol",
+"ja": "IPアドレスなどを自動で割り当てる"
+}
+],
+"BOOTP": [
+{
+"full": "BOOTstrap Protocol",
+"ja": "起動時に設定を受け取る、DHCPの前身"
+}
+],
+"NAT": [
+{
+"full": "Network Address Translation",
+"ja": "プライベートとグローバルのIPアドレスを変換する"
+}
+],
+"NAPT": [
+{
+"full": "Network Address Port Translation",
+"ja": "IPアドレスとポート番号をまとめて変換する"
+}
+],
+"NIC": [
+{
+"full": "Network Interface Card",
+"ja": "ネットワークにつなぐための部品"
+}
+],
+"ISP": [
+{
+"full": "Internet Service Provider",
+"ja": "インターネット接続業者"
+}
+],
+"PPP": [
+{
+"full": "Point-to-Point Protocol",
+"ja": "2点間をつなぐ通信の約束ごと"
+}
+],
+"HTTP": [
+{
+"full": "HyperText Transfer Protocol",
+"ja": "Webページをやり取りする"
+}
+],
+"HTTPS": [
+{
+"full": "HyperText Transfer Protocol Secure",
+"ja": "暗号化したHTTP"
+}
+],
+"HTML": [
+{
+"full": "HyperText Markup Language",
+"ja": "Webページを書く言語"
+}
+],
+"URL": [
+{
+"full": "Uniform Resource Locator",
+"ja": "Web上の住所"
+}
+],
+"FTP": [
+{
+"full": "File Transfer Protocol",
+"ja": "ファイルを転送する"
+}
+],
+"SMTP": [
+{
+"full": "Simple Mail Transfer Protocol",
+"ja": "メールを送る"
+}
+],
+"SMTP-AUTH": [
+{
+"full": "SMTP AUTHentication",
+"ja": "SMTP（メール送信）＋AUTH（認証）。送信時に利用者を認証する"
+}
+],
+"POP3": [
+{
+"full": "Post Office Protocol version 3",
+"ja": "メールを受け取る"
+}
+],
+"POP3S": [
+{
+"full": "POP3 over SSL/TLS (Secure)",
+"ja": "暗号化したPOP3"
+}
+],
+"APOP": [
+{
+"full": "Authenticated Post Office Protocol",
+"ja": "パスワードを暗号化して送るPOP"
+}
+],
+"IMAP": [
+{
+"full": "Internet Message Access Protocol",
+"ja": "メールをサーバに置いたまま読む"
+}
+],
+"MIME": [
+{
+"full": "Multipurpose Internet Mail Extensions",
+"ja": "メールで画像や日本語などを送るための規格"
+}
+],
+"MIB": [
+{
+"full": "Management Information Base",
+"ja": "ネットワーク機器の管理情報"
+}
+],
+"IPFIX": [
+{
+"full": "IP Flow Information EXport",
+"ja": "通信の流れ（フロー）の情報を出力する規格"
+}
+],
+"FIN": [
+{
+"full": "FINish",
+"ja": "TCPで接続を終える合図"
+}
+],
+"SSID": [
+{
+"full": "Service Set IDentifier",
+"ja": "無線LANのネットワーク名"
+}
+],
+"CSMA/CA": [
+{
+"full": "Carrier Sense Multiple Access with Collision Avoidance",
+"ja": "空きを確かめて送り、衝突を避ける（無線LAN）"
+}
+],
+"CSMA/CD": [
+{
+"full": "Carrier Sense Multiple Access with Collision Detection",
+"ja": "空きを確かめて送り、衝突を検出する（有線LAN）"
+}
+],
+"LTE": [
+{
+"full": "Long Term Evolution",
+"ja": "携帯電話の通信規格"
+}
+],
+"BLE": [
+{
+"full": "Bluetooth Low Energy",
+"ja": "省電力のBluetooth"
+}
+],
+"SNS": [
+{
+"full": "Social Networking Service",
+"ja": "人と人がつながるWebサービス"
+}
+],
+"CGM": [
+{
+"full": "Consumer Generated Media",
+"ja": "利用者が内容を作るメディア"
+}
+],
+"AES": [
+{
+"full": "Advanced Encryption Standard",
+"ja": "共通鍵暗号の標準方式"
+}
+],
+"CA": [
+{
+"full": "Certificate Authority",
+"ja": "認証局"
+}
+],
+"DoS": [
+{
+"full": "Denial of Service",
+"ja": "サービス妨害攻撃"
+}
+],
+"DDoS": [
+{
+"full": "Distributed Denial of Service",
+"ja": "多数の機器から一斉に行うサービス妨害攻撃"
+}
+],
+"DMZ": [
+{
+"full": "DeMilitarized Zone",
+"ja": "非武装地帯。外部公開用のサーバを置く区域"
+}
+],
+"IDS": [
+{
+"full": "Intrusion Detection System",
+"ja": "侵入検知システム"
+}
+],
+"WAF": [
+{
+"full": "Web Application Firewall",
+"ja": "Webアプリへの攻撃を防ぐファイアウォール"
+}
+],
+"UTM": [
+{
+"full": "Unified Threat Management",
+"ja": "統合脅威管理"
+}
+],
+"SIEM": [
+{
+"full": "Security Information and Event Management",
+"ja": "ログを集めて脅威を見つける仕組み"
+}
+],
+"SOC": [
+{
+"full": "Security Operation Center",
+"ja": "セキュリティの監視をする組織"
+}
+],
+"CSIRT": [
+{
+"full": "Computer Security Incident Response Team",
+"ja": "事故（インシデント）に対応するチーム"
+}
+],
+"PSIRT": [
+{
+"full": "Product Security Incident Response Team",
+"ja": "自社製品の脆弱性に対応するチーム"
+}
+],
+"J-CRAT": [
+{
+"full": "Cyber Rescue and Advice Team against targeted attack of Japan",
+"ja": "サイバーレスキュー隊（IPA）"
+}
+],
+"CHAP": [
+{
+"full": "Challenge Handshake Authentication Protocol",
+"ja": "パスワードをそのまま送らない認証方式"
+}
+],
+"TLS": [
+{
+"full": "Transport Layer Security",
+"ja": "通信を暗号化する仕組み（SSLの後継）"
+}
+],
+"WPA2": [
+{
+"full": "Wi-Fi Protected Access 2",
+"ja": "無線LANの暗号化規格"
+}
+],
+"IPA": [
+{
+"full": "Information-technology Promotion Agency, Japan",
+"ja": "情報処理推進機構（試験の実施団体）"
+}
+],
+"ITIL": [
+{
+"full": "Information Technology Infrastructure Library",
+"ja": "ITサービス管理のお手本集"
+}
+],
+"PMBOK": [
+{
+"full": "Project Management Body Of Knowledge",
+"ja": "プロジェクトマネジメントの知識体系"
+}
+],
+"WBS": [
+{
+"full": "Work Breakdown Structure",
+"ja": "作業を細かく分けた構成図"
+}
+],
+"SLA": [
+{
+"full": "Service Level Agreement",
+"ja": "サービスの品質の合意書"
+}
+],
+"RFI": [
+{
+"full": "Request For Information",
+"ja": "情報提供依頼"
+}
+],
+"RFP": [
+{
+"full": "Request For Proposal",
+"ja": "提案依頼書"
+}
+],
+"ROI": [
+{
+"full": "Return On Investment",
+"ja": "投資利益率"
+}
+],
+"ERP": [
+{
+"full": "Enterprise Resource Planning",
+"ja": "企業資源計画。ヒト・モノ・カネ・情報を一元管理"
+}
+],
+"SFA": [
+{
+"full": "Sales Force Automation",
+"ja": "営業支援システム"
+}
+],
+"POS": [
+{
+"full": "Point Of Sale",
+"ja": "販売時点情報管理"
+}
+],
+"EA": [
+{
+"full": "Enterprise Architecture",
+"ja": "業務とシステムの全体最適化の手法"
+}
+],
+"CSR": [
+{
+"full": "Corporate Social Responsibility",
+"ja": "企業の社会的責任"
+}
+],
+"LTV": [
+{
+"full": "Life Time Value",
+"ja": "顧客生涯価値"
+}
+],
+"SWOT": [
+{
+"full": "Strengths, Weaknesses, Opportunities, Threats",
+"ja": "強み・弱み・機会・脅威"
+}
+],
+"MBO": [
+{
+"full": "Management BuyOut",
+"ja": "経営陣による自社買収",
+"when": "買収"
+},
+{
+"full": "Management By Objectives",
+"ja": "目標管理"
+}
+],
+"HR": [
+{
+"full": "Human Resources",
+"ja": "人事"
+}
+],
+"HEMS": [
+{
+"full": "Home Energy Management System",
+"ja": "家庭のエネルギー管理システム"
+}
+],
+"CEO": [
+{
+"full": "Chief Executive Officer",
+"ja": "最高経営責任者"
+}
+],
+"CFO": [
+{
+"full": "Chief Financial Officer",
+"ja": "最高財務責任者"
+}
+],
+"CIO": [
+{
+"full": "Chief Information Officer",
+"ja": "最高情報責任者"
+}
+],
+"CTO": [
+{
+"full": "Chief Technology Officer",
+"ja": "最高技術責任者"
+}
+],
+"bps": [
+{
+"full": "Bits Per Second",
+"ja": "1秒間に送れるビット数（通信速度の単位）"
+}
+],
+"E-R": [
+{
+"full": "Entity-Relationship",
+"ja": "実体（エンティティ）と関連（リレーションシップ）"
+}
+],
+"AH": [
+{
+"full": "Authentication Header",
+"ja": "IPsecで改ざんを検出するプロトコル"
+}
+],
+"ESP": [
+{
+"full": "Encapsulating Security Payload",
+"ja": "IPsecで暗号化するプロトコル"
+}
+],
+"IPsec": [
+{
+"full": "IP security",
+"ja": "IPの層で通信を守る仕組み"
+}
+],
+"ANSI": [
+{
+"full": "American National Standards Institute",
+"ja": "米国国家規格協会"
+}
+],
+"IEEE": [
+{
+"full": "Institute of Electrical and Electronics Engineers",
+"ja": "米国電気電子学会"
+}
+],
+"IETF": [
+{
+"full": "Internet Engineering Task Force",
+"ja": "インターネット技術を標準化する組織"
+}
+],
+"NIST": [
+{
+"full": "National Institute of Standards and Technology",
+"ja": "米国国立標準技術研究所"
+}
+],
+"RFC": [
+{
+"full": "Request For Comments",
+"ja": "IETFが出すインターネット技術の文書"
+}
+],
+"JIS": [
+{
+"full": "Japanese Industrial Standards",
+"ja": "日本産業規格"
+}
+],
+"BI": [
+{
+"full": "Business Intelligence",
+"ja": "データを分析して経営判断に役立てること"
+}
+],
+"CAPTCHA": [
+{
+"full": "Completely Automated Public Turing test to tell Computers and Humans Apart",
+"ja": "人間かどうかを確かめるテスト"
+}
+],
+"CSS": [
+{
+"full": "Cascading Style Sheets",
+"ja": "Webページの見た目を指定する仕組み"
+}
+],
+"EEPROM": [
+{
+"full": "Electrically Erasable Programmable Read Only Memory",
+"ja": "電気で書き換えられるROM"
+}
+],
+"SDRAM": [
+{
+"full": "Synchronous Dynamic Random Access Memory",
+"ja": "クロックに同期して動くDRAM"
+}
+],
+"LSI": [
+{
+"full": "Large Scale Integration",
+"ja": "大規模集積回路"
+}
+],
+"PDM": [
+{
+"full": "Precedence Diagramming Method",
+"ja": "作業の依存関係を表す日程の図法"
+}
+],
+"RFID": [
+{
+"full": "Radio Frequency IDentification",
+"ja": "電波でICタグを読み取る技術"
+}
+],
+"ROAS": [
+{
+"full": "Return On Advertising Spend",
+"ja": "広告費に対する売上の割合"
+}
+],
+"RSA": [
+{
+"full": "Rivest–Shamir–Adleman",
+"ja": "考案した3人の名前。素因数分解の難しさを使う公開鍵暗号"
+}
+],
+"RSS": [
+{
+"full": "Really Simple Syndication",
+"ja": "サイトの更新情報を配信する形式"
+}
+],
+"SCM": [
+{
+"full": "Supply Chain Management",
+"ja": "調達から販売までの流れ全体の管理"
+}
+],
+"SDN": [
+{
+"full": "Software-Defined Networking",
+"ja": "ネットワークをソフトウェアで制御する技術"
+}
+],
+"SSH": [
+{
+"full": "Secure SHell",
+"ja": "暗号化して遠隔操作するプロトコル"
+}
+],
+"XML": [
+{
+"full": "eXtensible Markup Language",
+"ja": "タグで意味を付けて書くデータ形式"
+}
+],
+"AVC": [
+{
+"full": "Advanced Video Coding",
+"ja": "H.264とも呼ばれる動画の圧縮方式"
+}
+],
+"BCP": [
+{
+"full": "Business Continuity Plan",
+"ja": "災害や障害が起きても事業を続けるための計画"
+}
+],
+"BNF": [
+{
+"full": "Backus–Naur Form",
+"ja": "プログラム言語の文法を書き表す記法"
+}
+],
+"CD": [
+{
+"full": "Collision Detection",
+"ja": "CSMA/CDで、データの衝突を検出すること"
+}
+],
+"DFD": [
+{
+"full": "Data Flow Diagram",
+"ja": "データの流れと処理を図にしたもの"
+}
+],
+"EC": [
+{
+"full": "Electronic Commerce",
+"ja": "インターネットなどを使った電子商取引"
+}
+],
+"FQDN": [
+{
+"full": "Fully Qualified Domain Name",
+"ja": "ホスト名まで含めた完全なドメイン名"
+}
+],
+"FS": [
+{
+"full": "Finish-to-Start",
+"ja": "前の作業が終わったら次の作業を始められる関係"
+}
+],
+"GPS": [
+{
+"full": "Global Positioning System",
+"ja": "人工衛星を使って現在地を測る仕組み"
+}
+],
+"IC": [
+{
+"full": "Integrated Circuit",
+"ja": "集積回路"
+}
+],
+"PDCA": [
+{
+"full": "Plan-Do-Check-Act",
+"ja": "計画・実行・評価・改善をくり返す考え方"
+}
+],
+"PL": [
+{
+"full": "Product Liability",
+"ja": "製造物責任。製品の欠陥による被害の責任"
+}
+],
+"PPPoE": [
+{
+"full": "Point-to-Point Protocol over Ethernet",
+"ja": "イーサネット上で接続・認証を行うプロトコル"
+}
+],
+"RAID": [
+{
+"full": "Redundant Arrays of Inexpensive Disks",
+"ja": "複数のディスクをまとめて速さや信頼性を高める技術"
+}
+],
+"RPO": [
+{
+"full": "Recovery Point Objective",
+"ja": "目標復旧時点。どの時点のデータまで戻すか"
+}
+],
+"RS": [
+{
+"full": "Recommended Standard",
+"ja": "RS-232Cなど、米国の団体が定めた通信規格の名前"
+}
+],
+"RTO": [
+{
+"full": "Recovery Time Objective",
+"ja": "目標復旧時間。いつまでに再開させるか"
+}
+],
+"SEO": [
+{
+"full": "Search Engine Optimization",
+"ja": "検索結果で上位に出るようにする工夫"
+}
+],
+"SF": [
+{
+"full": "Start-to-Finish",
+"ja": "前の作業が始まったら次の作業を終えられる関係"
+}
+],
+"SHA": [
+{
+"full": "Secure Hash Algorithm",
+"ja": "ハッシュ値を求める方式（SHA-256など）"
+}
+],
+"SS": [
+{
+"full": "Start-to-Start",
+"ja": "前の作業が始まったら次の作業も始められる関係"
+}
+],
+"WPA3": [
+{
+"full": "Wi-Fi Protected Access 3",
+"ja": "無線LANのセキュリティ規格（WPA2の後継）"
+}
+],
+"XP": [
+{
+"full": "eXtreme Programming",
+"ja": "アジャイル開発の手法の一つ"
+}
+]
+},
+"ignore": [
+"AND",
+"OR",
+"NOT",
+"SELECT",
+"FROM",
+"WHERE",
+"GROUP",
+"BY",
+"ORDER",
+"HAVING",
+"INSERT",
+"INTO",
+"VALUES",
+"UPDATE",
+"SET",
+"DELETE",
+"CREATE",
+"TABLE",
+"ALTER",
+"DROP",
+"PRIMARY",
+"KEY",
+"UNIQUE",
+"NULL",
+"IS",
+"IN",
+"LIKE",
+"BETWEEN",
+"DISTINCT",
+"COUNT",
+"SUM",
+"INTERSECT",
+"WITH",
+"ONLY",
+"SORT",
+"REMOVE",
+"DOWN",
+"DIFFERENT",
+"FINITE",
+"INFINITE",
+"ABC",
+"JP",
+"NISHIN",
+"GENERATORS",
+"GENERATORS2",
+"CO2",
+"AUTH",
+"CSMA",
+"CRAT",
+"AS",
+"FF",
+"JavaScript",
+"OpenFlow",
+"TV",
+"RAID1",
+"RAID2",
+"RAID3",
+"RAID4"
+]
+}

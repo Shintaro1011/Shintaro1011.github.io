@@ -1,0 +1,1 @@
+{"name": "基本情報RPG", "short_name": "基本情報RPG", "lang": "ja", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0F2D29", "theme_color": "#0F2D29", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
