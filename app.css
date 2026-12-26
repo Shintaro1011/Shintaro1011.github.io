@@ -174,6 +174,12 @@ summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.scr .keypad button{min-height:48px;border-radius:14px;background:var(--card-hi);font-size:21px;font-weight:800;box-shadow:0 3px 0 #0C2623;display:flex;align-items:center;justify-content:center}.scr .keypad .fn{color:var(--aqua)}
 .kask{display:flex;align-items:center;gap:10px;font-size:16px;min-height:52px}.kout{margin-left:auto;min-width:64px;text-align:center;font-size:26px;line-height:1.2;color:var(--gold);background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:3px 10px}
 .kb-table{overflow:auto;border-radius:12px}.s-trace .kb-table{max-height:122px}.kb-table .qtab{width:100%;margin:0}.kb-table td{white-space:nowrap}.kb-table th{position:sticky;top:0;z-index:1}.kb-table td.hot{color:var(--gold);font-weight:700}
+/* exam-style questions */
+.blank{display:inline-block;min-width:2.6em;text-align:center;border:2px solid var(--gold);border-radius:6px;color:var(--gold);font-weight:800;line-height:1.35;padding:0 6px}
+.s-kbx .q p{font-size:16px;white-space:pre-line}.s-kbx .qnote{font-family:var(--font-code);font-size:14px!important;margin-top:8px!important}.s-kbx .qtab{font-size:13px}.s-kbx .qtab td{text-align:left;overflow-wrap:anywhere;min-width:44px}.s-kbx .qfig{background:#fff;border-radius:10px;max-width:100%;height:auto;display:block;margin:10px auto 0;padding:6px}
+.xcode{position:relative}.code.xcode>.xc{display:block;padding:0;border:0}.scr .xcode .xc>div>b{width:20px}.kbx.run .xcode{max-height:46vh;overflow-y:auto}.kbx.done .ks{order:-1}.kbx .ok{color:var(--ok)}
+.xopt .t{font-size:16px!important;font-weight:600}.ob{display:flex;gap:8px}.ob>b{color:var(--gold);flex:none}.on{display:block;font-size:14px;font-weight:500;line-height:1.55;color:var(--sub);margin-top:4px}.scr .xopt.is-ng .on{color:inherit}.xopt{flex-wrap:wrap}.xopt .mark{margin-left:50px}.xopt .t{white-space:pre-line}
+.stack{overflow-wrap:anywhere}.vbox .v.lg{font-size:15px}.varr.hot{outline:2px solid var(--gold)}.well.bad{border:2px solid var(--ng)}
 .say{font-weight:700;padding:0 4px;font-size:15px}
 #errbox{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--card);border:2px solid var(--ng);border-radius:18px;padding:12px;font-size:13px}
 
@@ -219,6 +225,7 @@ summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   .m-head{grid-column:1;padding:calc(22px + var(--sat)) 20px 8px 24px}.m-head strong{font-size:22px}.m-clock{grid-column:2;background:var(--bg-deep);padding:calc(22px + var(--sat)) 26px 8px 18px}.m-clock .t{justify-content:flex-start}#mockLeft{font-size:30px}
   .m-ask{grid-column:1;padding:0 20px 8px 30px}.m-main{grid-column:1;padding:4px 20px 12px 30px}.m-side{grid-column:2;grid-row:2/-1;background:var(--bg-deep);padding:8px 26px 24px 18px}.s-mock .dock{grid-column:1;background:linear-gradient(rgba(15,45,41,0),var(--bg) 14px);padding:14px 20px 24px 30px;grid-template-columns:1fr 1.4fr 1fr}
   .m-side .memo.exam{height:calc(100vh - 470px);min-height:260px}.m-side.stick>*{position:static}
+  .s-kbx>.pad.kbx{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;padding-left:30px;padding-right:30px}.s-kbx>.dock{max-width:none;padding-left:30px;padding-right:30px}.kbx.done .ks{order:0}.kbx.run .xcode{max-height:calc(100vh - 270px)}
   .only-l{display:block}.nums.only-l{display:grid}.only-p{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.scr .mon.gone{opacity:0}.fx.new{display:none}}

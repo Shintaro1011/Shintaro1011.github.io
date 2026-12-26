@@ -1,27 +1,13 @@
-// 科目B screens (HTML only; app.js wires the buttons).
+// 科目B trace drill screens (HTML only; app.js wires the buttons).
 import { fmt } from "./bcode.js";
-import { LEVELS, ITEMS, itemById } from "./bitems.js";
-import { nextItem } from "./bdrill.js";
+import { itemById } from "./bitems.js";
 import { icon } from "./draw.js";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const LABELS = ["ア", "イ", "ウ", "エ"];
 
-export function kbButton(kb) {
-  const n = ITEMS.filter((x) => kb.done[x.id]).length;
-  return `<button class="tile" id="kb">${icon("trace", 24)}<span class="tx"><strong>科目B トレース練習</strong><span>${n}/${ITEMS.length}問</span></span></button>`;
-}
-const page = (title, right, body, dock, cols, cls = "", bar = "") => `<div class="scr s-plain ${cls}"><div class="head">${right === null ? `<button class="back" data-home aria-label="ホームへ戻る">${icon("back", 26)}</button>` : `<button class="back" id="kbList" aria-label="一覧へ戻る">${icon("back", 26)}</button>`}<h1>${title}</h1>${right ? `<span class="b nw">${right}</span>` : ""}</div>
-  <div class="pad top"${right === null ? "" : ' data-inkpad="main"'}>${body}</div><div class="dock" style="grid-template-columns:${cols}">${bar}${dock}</div></div>`;
-
-export function kbListView(kb) {
-  const nx = nextItem(kb), done = ITEMS.filter((x) => kb.done[x.id]).length;
-  return page("科目B トレース練習", null, `<div class="card row" style="gap:14px"><strong class="h gold" style="font-size:30px;line-height:1">${done}<small style="font-size:17px">/${ITEMS.length}問</small></strong><div class="f1"><div class="bar gold"><i style="width:${(done / ITEMS.length) * 100}%"></i></div></div></div>
-    <p class="note">1問1〜3分。数字は毎回かわります。　✓ 最後までできた　★ ノーミスでできた</p>
-    ${LEVELS.map((l) => { const list = ITEMS.filter((x) => x.level === l.n); return `<div class="card col"><div class="row"><span class="kbi">${icon(`kb${l.n}`, 24)}</span><span class="f1"><strong class="h" style="font-size:18px">${esc(l.title)}</strong><br><span class="sub">${esc(l.note)}</span></span><strong>${list.filter((x) => kb.done[x.id]).length}/${list.length}</strong></div>
-      <div class="kbn">${list.map((x) => { const r = kb.done[x.id]; return `<button data-kb="${x.id}" class="${x.id === nx.id ? "nx" : ""}" title="${esc(x.title)}" aria-label="${ITEMS.indexOf(x) + 1} ${esc(x.title)}${r ? (r.perfect ? " ノーミス" : " できた") : ""}">${ITEMS.indexOf(x) + 1}${r ? `<small>${r.perfect ? "★" : "✓"}</small>` : ""}</button>`; }).join("")}</div></div>`; }).join("")}`,
-    `<button class="btn main" id="kbNext" data-id="${nx.id}" style="font-size:19px">次の1問：${esc(nx.title)}</button>`, "1fr");
-}
+const page = (title, right, body, dock, cols, cls = "", bar = "") => `<div class="scr s-plain ${cls}"><div class="head"><button class="back" id="kbList" aria-label="一覧へ戻る">${icon("back", 26)}</button><h1>${title}</h1>${right ? `<span class="b nw">${right}</span>` : ""}</div>
+  <div class="pad top" data-inkpad="main">${body}</div><div class="dock" style="grid-template-columns:${cols}">${bar}${dock}</div></div>`;
 
 const codeView = (item, line) => `<div class="code" data-ink="code" role="group" aria-label="プログラム">${item.code.split("\n").map((s, k) => { const pad = /^ */.exec(s)[0].length; return `<div class="${k + 1 === line ? "now" : ""}"${k + 1 === line ? ' aria-current="step"' : ""}><b>${k + 1}</b><span style="padding-left:${pad * 0.5}em">${esc(s.trim())}</span></div>`; }).join("")}</div>`;
 

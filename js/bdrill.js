@@ -44,7 +44,7 @@ export function answerStep(d, v) {
 export const goOn = (d) => (d.last?.reveal ? advance({ ...d, last: null }) : d);
 export const pickGoal = (d, i) => (d.phase !== "goal" ? d : { ...d, phase: "done", pick: i, goalOk: d.choices[i] === itemById(d.id).goal.a });
 
-export const newKb = () => ({ done: {} });
+export const newKb = () => ({ done: {}, ex: {} }); // done: trace drills, ex: exam questions (bexam.js)
 // Records a finished "fill" drill. first: the first time today, so it earns XP.
 export function finishDrill(kb, d, today) {
   const old = kb.done[d.id], perfect = !d.miss && d.goalOk;

@@ -23,7 +23,9 @@ import { specialDay, newTitles, TITLES, openChest, CHEST_CHANCE, jstHour } from 
 import { MOCK_SIZE, MOCK_SEC, MOCK_XP, pickMock, newMock, tickMock, chooseMock, flagMock, finishMock, recentMockIds, withNotes } from "./mock.js";
 import { isRare, RARE_TIME_SEC, RARE_XP_MULT, pendingLetter, letterText } from "./secret.js";
 import { newDrill, seeMove, typeKey, answerStep, goOn, pickGoal, finishDrill, nextItem } from "./bdrill.js";
-import { kbButton, kbListView, kbDrillView } from "./bview.js";
+import { kbDrillView } from "./bview.js";
+import { EXAM_B, newExam, pickOpt, tickExam, answerExam, openRun, moveRun, closeRun, finishExam, nextExam, examB } from "./bexam.js";
+import { kbButton, kbHomeView, kbExamView, fmtMs } from "./bexamview.js";
 
 {
   const app = document.getElementById("app");
@@ -1249,7 +1251,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     if (tutor === mine && view.screen === "mockReview") { render(); }
   }
 
-  // ---------- 科目B trace practice ----------
+  // ---------- 科目B ----------
   let drill = null, drillXp = 0;
   function openDrill(id, mode, args = null) { drill = newDrill(id, mode, Math.random, args); drillXp = 0; view = { screen: "kbDrill" }; render(); }
   function setDrill(d) { drill = d; render(); }
@@ -1262,7 +1264,46 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     S.streak = updateStreak(S.streak, today, R.charmsPerWeek(STATS, c));
     persist(); setDrill(d);
   }
+  // Exam-style questions. The time runs only while the page is on screen.
+  let kbx = null, kbxXp = 0, kbxClock = null, kbxLast = 0;
+  function stopKbx() { if (!kbxClock) return; clearInterval(kbxClock); kbxClock = null; tickKbx(); }
+  function tickKbx() { const now = Date.now(); if (kbx) kbx = tickExam(kbx, Math.min(now - kbxLast, 2000)); kbxLast = now; } // a page put aside is not counted
+  function startKbx() {
+    if (view.screen !== "kbExam" || kbx?.phase !== "ask") return;
+    kbxLast = Date.now();
+    kbxClock = setInterval(() => {
+      if (view.screen !== "kbExam") return stopKbx();
+      if (document.hidden) { kbxLast = Date.now(); return; }
+      tickKbx();
+      const el = document.getElementById("kbxTime"); if (el) el.textContent = fmtMs(kbx.ms);
+    }, 1000);
+  }
+  function openExam(id) { stopKbx(); kbx = newExam(id); kbxXp = 0; view = { screen: "kbExam" }; render(); }
+  function setExam(d) { kbx = d; render(); }
+  function answerKbx() {
+    if (kbx?.phase !== "ask" || kbx.pick === null) return;
+    stopKbx();
+    const today = localToday(), c = cfg(), d = answerExam(kbx), r = finishExam(S.kb, d, today);
+    S.kb = r.kb; kbxXp = r.xp;
+    if (r.xp) Object.assign(S.player, R.applyXp(S.player, r.xp, c));
+    S.streak = updateStreak(S.streak, today, R.charmsPerWeek(STATS, c));
+    persist(); setExam(d);
+  }
   function wireKb(on) {
+    on("kbxNext", (e) => openExam(e.currentTarget.dataset.id || nextExam(S.kb, kbx?.id).id));
+    app.querySelectorAll("[data-kbx]").forEach((b) => (b.onclick = () => openExam(b.dataset.kbx)));
+    app.querySelectorAll("[data-kopt]").forEach((b) => (b.onclick = () => setExam(pickOpt(kbx, Number(b.dataset.kopt)))));
+    on("kbxGo", answerKbx);
+    on("kbxAgain", () => openExam(kbx.id));
+    on("kbxRun", () => setExam(openRun(kbx, examB(kbx.id).ans)));
+    on("kbxMine", () => setExam(openRun(kbx, kbx.pick)));
+    on("kbxClose", () => setExam(closeRun(kbx)));
+    on("kbxClose2", () => setExam(closeRun(kbx)));
+    on("kbxBack", () => setExam(moveRun(kbx, -1)));
+    on("kbxFwd", () => setExam(moveRun(kbx, 1)));
+    on("kbxSkip", () => setExam(moveRun(kbx, 10)));
+    const now = app.querySelector(".xcode .now"), box = now?.closest(".xcode"); // keep the running line in sight
+    if (now && box.scrollHeight > box.clientHeight) box.scrollTop = now.offsetTop - box.clientHeight / 2;
     on("kb", () => { view = { screen: "kb" }; render(); });
     on("kbList", () => { view = { screen: "kb" }; render(); });
     on("kbList2", () => { view = { screen: "kb" }; render(); });
@@ -1290,6 +1331,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     if (v === "battle" && r && !view.answered) return { slot: "battle", key: `${(r.used || []).length}|${r.index}|${r.question.text || r.question.term}|${(r.question.choices || []).join("|")}`, idx: 0 };
     if (m) return { slot: "mock", key: memoKey(m), idx: v === "mock" ? m.idx : Math.min(view.idx || 0, m.qs.length - 1) };
     if (v === "kbDrill" && drill) return { slot: "", key: `${drill.id}|${drill.mode}|${JSON.stringify(drill.args)}`, idx: 0 };
+    if (v === "kbExam" && kbx) return { slot: "", key: `${kbx.id}|${kbx.phase === "run" ? "run" : "ask"}`, idx: 0 };
     return null;
   }
   function saveInk() {
@@ -1326,18 +1368,20 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     if (v === "mock") return `m${S.mock.active?.idx}`;
     if (v === "mockReview") return `r${view.idx || 0}`;
     if (v === "kbDrill" && drill) return `k${drill.id}-${drill.mode}-${drill.phase}`;
+    if (v === "kbExam" && kbx) return `x${kbx.id}-${kbx.phase}`;
     return v;
   };
   function render() {
     stopTimer();
     stopMockClock();
+    stopKbx();
     studyTick();
     const v = view.screen;
     // The same page drawn again keeps its place and its open cards; a new page starts at the top.
     const key = pageKey(), same = key === lastKey, keepY = same ? window.scrollY : 0;
     const open = same ? new Map([...app.querySelectorAll("details[data-f]")].map((d) => [d.dataset.f, d.open])) : new Map();
     lastKey = key;
-    const views = { prep: prepView, battle: battleView, summary: summaryView, empty: emptyView, settings: settingsView, handover: handoverView, record: recordView, dex: dexView, boss: bossView, cards: cardsView, mock: mockView, mockResult: mockResultView, mockReview: mockReviewView, kb: () => kbListView(S.kb), kbDrill: () => (drill ? kbDrillView(drill, drillXp, inkBar()) : kbListView(S.kb)), home: homeView };
+    const views = { prep: prepView, battle: battleView, summary: summaryView, empty: emptyView, settings: settingsView, handover: handoverView, record: recordView, dex: dexView, boss: bossView, cards: cardsView, mock: mockView, mockResult: mockResultView, mockReview: mockReviewView, kb: () => kbHomeView(S.kb), kbDrill: () => (drill ? kbDrillView(drill, drillXp, inkBar()) : kbHomeView(S.kb)), kbExam: () => (kbx ? kbExamView(kbx, kbxXp, inkBar()) : kbHomeView(S.kb)), home: homeView };
     app.innerHTML = (views[v] || homeView)();
     view.fresh = view.enter = false; // motion plays once
     app.querySelectorAll("details[data-f]").forEach((d) => { if (open.has(d.dataset.f)) d.open = open.get(d.dataset.f); });
@@ -1434,6 +1478,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     const mpad = document.getElementById("mockPad"); if (mpad) mockMemo.attach(mpad);
     const rpad = document.getElementById("reviewPad"); if (rpad) { reviewMemo.set(loadMemos(S.mock.last)[view.idx || 0] || []); reviewMemo.attach(rpad); }
     if (v === "mock" && S.mock.active) startMockClock();
+    startKbx();
     if (v === "battle" && !view.answered && !(tutor.open && S.run?.pausedLeft != null)) startTimer();
     window.scrollTo(0, keepY);
     placeInk();
@@ -1451,7 +1496,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
 
   // ---------- study time: counted on the battle, term card and term dictionary screens while the player is active ----------
   // was: whether the screen since the last tick is a study screen (a tick on a screen change counts the time before it).
-  const studyScreen = () => ["battle", "dex", "cards", "mock", "mockResult", "mockReview", "kbDrill"].includes(view.screen);
+  const studyScreen = () => ["battle", "dex", "cards", "mock", "mockResult", "mockReview", "kbDrill", "kbExam"].includes(view.screen);
   const study = { last: Date.now(), lastInput: Date.now(), unsaved: 0, was: false };
   function studyTick() {
     if (!S) return;
@@ -1523,7 +1568,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     S.streak = refillCharms(S.streak, localToday(), R.charmsPerWeek(STATS, makeConfig(S.settings.overrides || {})));
     const onReturn = async () => { const st = await store.refresh(); if (st) applyRemote(st); else flush(); };
     // Connection back: send what was kept on the device, fetch figures that were missed, and update the note on the home screen.
-    const onNet = () => { if (navigator.onLine !== false) { onReturn(); fetchFigures(EXAMS); } if (view.screen === "home") render(); };
+    const onNet = () => { if (navigator.onLine !== false) { onReturn(); fetchFigures([...EXAMS, ...EXAM_B]); } if (view.screen === "home") render(); };
     window.addEventListener("online", onNet);
     window.addEventListener("offline", onNet);
     document.addEventListener("visibilitychange", () => {
@@ -1540,7 +1585,7 @@ import { kbButton, kbListView, kbDrillView } from "./bview.js";
     view = enterRunView();
     startStudyClock();
     render();
-    fetchFigures(EXAMS);
+    fetchFigures([...EXAMS, ...EXAM_B]);
     if (onDevice) startDevice({ isHome: () => view.screen === "home", changed: () => { if (view.screen === "home") render(); } });
   }
 

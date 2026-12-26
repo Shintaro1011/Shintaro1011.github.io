@@ -58,6 +58,10 @@ export function mergeStates(b, m, t) {
   const out = each(b, m, t, last, false);
   for (const k of ["records", "sections", "studyLog", "secret", "kb"]) out[k] = each(b[k], m[k], t[k], last, true);
   for (const id of Object.keys(out.kb.done || {})) out.kb.done[id].perfect = !!(m.kb.done?.[id]?.perfect || t.kb.done?.[id]?.perfect);
+  for (const [id, r] of Object.entries(out.kb.ex || {})) { // the later answer decides whether it is right now
+    const a = m.kb.ex?.[id], c = t.kb.ex?.[id];
+    if (a && c) { const l = a.last === c.last ? (last ? a : c) : a.last > c.last ? a : c; r.last = l.last; r.ok = l.ok; }
+  }
   out.player = players(b.player, m.player, t.player, last, makeConfig(top.settings?.overrides || {}));
   out.streak = streaks(m.streak, t.streak);
   out.daily = dated(b.daily, m.daily, t.daily, "date", last);
