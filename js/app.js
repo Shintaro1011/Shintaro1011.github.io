@@ -7,6 +7,7 @@ import { art, icon, starArt, medalArt, ring } from "./draw.js";
 import { createStore, dropBrokenRun } from "./save.js";
 import { createMemo } from "./memo.js";
 import { createInk } from "./ink.js";
+import { later } from "./later.js";
 import { fetchFigures, figureSrc } from "./offline.js";
 import { createHandover, pack, unpack, summary } from "./handover.js";
 import { onDevice, inSafari, deviceNote, startDevice, updateReady } from "./device.js";
@@ -1040,14 +1041,10 @@ import { kbButton, kbHomeView, kbExamView, fmtMs } from "./bexamview.js";
     try { const x = JSON.parse(localStorage.getItem(MEMO_KEY) || "null"); return x && x.key === memoKey(m) ? x.list || [] : []; } catch { return []; }
   }
   function saveMemos(m, list) { try { localStorage.setItem(MEMO_KEY, JSON.stringify({ key: memoKey(m), list })); } catch { /* full or private */ } }
-  function saveMockMemo() {
-    const m = S && S.mock && S.mock.active;
-    if (!m) return;
-    const list = loadMemos(m);
-    list[m.idx] = mockMemo.get();
-    saveMemos(m, list);
-  }
-  const mockMemo = createMemo({ onChange: saveMockMemo });
+  const memoSaver = later(({ ids, idx }, strokes) => { const list = loadMemos({ ids }); list[idx] = strokes; saveMemos({ ids }, list); });
+  function keepMockMemo() { const m = S && S.mock && S.mock.active; if (m) memoSaver.soon({ ids: m.ids, idx: m.idx }, mockMemo.get()); }
+  function saveMockMemo() { keepMockMemo(); memoSaver.now(); }
+  const mockMemo = createMemo({ onChange: keepMockMemo });
   const reviewMemo = createMemo();
   let numsOpen = false, mockAsk = false, mockClock = null, mockLast = 0, mockUnsaved = 0;
   const fmtLeft = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
@@ -1334,19 +1331,22 @@ import { kbButton, kbHomeView, kbExamView, fmtMs } from "./bexamview.js";
     if (v === "kbExam" && kbx) return { slot: "", key: `${kbx.id}|${kbx.phase === "run" ? "run" : "ask"}`, idx: 0 };
     return null;
   }
-  function saveInk() {
-    if (!inkAt?.slot) return;
-    const all = readInk(), old = all[inkAt.slot];
-    const pages = old && old.key === inkAt.key ? old.pages : {};
-    pages[inkAt.idx] = ink.get();
-    try { localStorage.setItem(INK_KEY, JSON.stringify({ ...all, [inkAt.slot]: { key: inkAt.key, pages } })); } catch { /* full or private */ }
-  }
+  const inkSaver = later((at, strokes) => {
+    const all = readInk(), old = all[at.slot];
+    const pages = old && old.key === at.key ? old.pages : {};
+    pages[at.idx] = strokes;
+    try { localStorage.setItem(INK_KEY, JSON.stringify({ ...all, [at.slot]: { key: at.key, pages } })); } catch { /* full or private */ }
+  });
+  const saveInk = () => { if (inkAt?.slot) inkSaver.soon(inkAt, ink.get()); };
   const ink = createInk({ root: app, onChange: saveInk, onMode: () => {
     for (const [id, now] of [["inkFinger", ink.finger()], ["inkErase", ink.erase()]]) { const b = document.getElementById(id); if (b) { b.classList.toggle("on", now); b.setAttribute("aria-pressed", now); } }
   } });
   function placeInk() {
     const at = inkPage();
+    // While a page can be written on, none of its text can be selected (the long press of a resting pen).
+    app.classList.toggle("writing", !!app.querySelector("[data-inkpad],.memo"));
     if (JSON.stringify(at) !== JSON.stringify(inkAt)) {
+      inkSaver.now();
       const kept = at?.slot ? readInk()[at.slot] : null;
       ink.set(kept && kept.key === at.key ? kept.pages[at.idx] : []);
       ink.setErase(false);
@@ -1573,6 +1573,7 @@ import { kbButton, kbHomeView, kbExamView, fmtMs } from "./bexamview.js";
     window.addEventListener("offline", onNet);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
+        inkSaver.now();
         if (view.screen === "battle" && S.run && !view.answered) { stopTimer(); pauseClock(S.run, Date.now()); persist(); }
         if (view.screen === "mock") { stopMockClock(); saveMockMemo(); persist(); }
         return;

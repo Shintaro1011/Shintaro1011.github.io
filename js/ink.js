@@ -1,6 +1,7 @@
 // Writing straight on the question page, like a printed question sheet.
 // The pen always writes; fingers scroll and choose as usual, unless finger writing is turned on.
 // A stroke belongs to the block it starts on ([data-ink]: the question, one choice...), so it moves with that block.
+import { dropSelection, takesOver } from "./later.js";
 import { addPoint, strokePath } from "./memo.js";
 
 const INK = "#FF7F57", WIDTH = 2.6, ERASE_R = 14, TAP_MOVE = 6, TAP_REST = 1000, GHOST_MS = 400;
@@ -69,6 +70,8 @@ export function createInk({ root, onChange = () => {}, onMode = () => {} }) {
     const pen = e.pointerType === "pen" || e.pointerType === "stylus";
     if (pen && finger) { finger = false; modes(); }
     if (!pen && !finger) return;
+    if (pen) { pan = null; dropSelection(); }
+    if (cur && takesOver(e, cur.type)) { if (pen && cur.type === "touch") cancel(); else finish(cur); }
     if (cur) { // a second finger scrolls instead of writing
       if (!pen && cur.id !== e.pointerId && cur.type === "touch") { cancel(); pan = { id: e.pointerId, y: e.clientY }; }
       return;
@@ -107,18 +110,23 @@ export function createInk({ root, onChange = () => {}, onMode = () => {} }) {
     }
   }
   function cancel() { if (cur) strokes = cur.before; cur = null; redraw(); }
+  // Keeps what was written so far.
+  function finish(c) {
+    cur = null;
+    if (c.erasing) { if (strokes !== c.before) { past.push(c.before); onChange(); } return; }
+    keep(); strokes = [...strokes, c.s]; lastInk = now();
+    redraw(); onChange();
+  }
   function up(e) {
     if (pan) { if (e.pointerId === pan.id) pan = null; return; }
     if (!cur || e.pointerId !== cur.id) return;
     const c = cur;
-    if (e.type === "pointercancel") return cancel();
+    if (e.type === "pointercancel") return c.type !== "touch" && c.s.pts.length > 1 ? finish(c) : cancel();
     cur = null;
     ghostUntil = now() + GHOST_MS;
     const button = c.target.closest("button,summary,a[href]");
     if (button && !button.disabled && isTap(c.raw, now() - lastInk)) { strokes = c.before; redraw(); button.click(); return; }
-    if (c.erasing) { if (strokes !== c.before) { past.push(c.before); onChange(); } return; }
-    keep(); strokes = [...strokes, c.s]; lastInk = now();
-    redraw(); onChange();
+    finish(c);
   }
   // The browser's own click after a pen stroke (or from the palm) must not press anything; taps are pressed in up().
   function ghost(e) { if (e.isTrusted && (cur || now() < ghostUntil)) { e.preventDefault(); e.stopPropagation(); } }

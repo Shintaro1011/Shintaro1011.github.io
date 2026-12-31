@@ -186,6 +186,7 @@ summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* iPad, upright (and other wide pages): the design's 820x1180 */
 /* writing on the question page: a tool row above the dock buttons, on iPad and wider */
 [data-inkpad]{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.writing,.writing *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.writing :is(input,textarea,.sheet,.sheet *){-webkit-user-select:auto;user-select:auto}
 .ink-finger [data-inkpad]{touch-action:none}
 .inkbar{display:none}
 @media (min-width:768px){

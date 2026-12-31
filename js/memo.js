@@ -1,5 +1,7 @@
 // Finger-drawn scratch pad (the real exam allows paper, not calculators).
 
+import { dropSelection, takesOver } from "./later.js";
+
 // Path through a stroke: straight to the first midpoint, quadratic curves between midpoints, straight to the end.
 // "D" marks a single dot.
 export function strokePath(s) {
@@ -21,7 +23,7 @@ export function addPoint(s, p) {
 
 export function createMemo({ onChange = () => {} } = {}) {
   let strokes = [];
-  let canvas = null, ctx = null, current = null, activeId = null, sawPen = false;
+  let canvas = null, ctx = null, current = null, activeId = null, activeType = "", sawPen = false;
   let width = 2.5;
 
   function size() {
@@ -47,29 +49,43 @@ export function createMemo({ onChange = () => {} } = {}) {
     ctx.strokeStyle = ctx.fillStyle = "#f3ead8"; ctx.lineCap = ctx.lineJoin = "round";
     strokes.forEach(draw);
   }
-  const pt = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // Only the newest piece is drawn while writing; everything is drawn again when the stroke ends.
+  function drawEnd(st) {
+    const p = st.pts, n = p.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    ctx.lineWidth = st.w; ctx.beginPath();
+    ctx.moveTo(...(n > 2 ? mid(p[n - 3], p[n - 2]) : p[0]));
+    ctx.quadraticCurveTo(...p[n - 2], ...mid(p[n - 2], p[n - 1]));
+    ctx.stroke();
+  }
+  const pt = (e, r = canvas.getBoundingClientRect()) => [e.clientX - r.left, e.clientY - r.top];
+  const hold = (e) => { if (e.cancelable) e.preventDefault(); }; // no long press, double tap or scrolling on the pad
 
   return {
     attach(el) {
-      canvas = el; ctx = el.getContext("2d");
+      canvas = el; ctx = el.getContext("2d"); current = null; activeId = null;
+      for (const t of ["touchstart", "touchmove", "touchend"]) el.addEventListener(t, hold, { passive: false });
       size();
       el.onpointerdown = (e) => {
         if (e.pointerType === "pen") sawPen = true;
         if (sawPen && e.pointerType === "touch") return; // palm resting on the screen while using a pen
-        if (current) return;                              // a second finger
-        e.preventDefault(); el.setPointerCapture(e.pointerId);
-        activeId = e.pointerId;
-        current = { w: width, pts: [pt(e)] }; strokes.push(current); redraw();
+        if (current) {
+          if (!takesOver(e, activeType)) return; // a second finger
+          if (activeType === "touch" && e.pointerType !== "touch") strokes.splice(strokes.indexOf(current), 1); // the palm's mark
+          redraw();
+        }
+        e.preventDefault(); dropSelection();
+        try { el.setPointerCapture(e.pointerId); } catch { /* already lifted */ }
+        activeId = e.pointerId; activeType = e.pointerType;
+        current = { w: width, pts: [pt(e)] }; strokes.push(current); draw(current);
       };
       el.onpointermove = (e) => {
         if (!current || e.pointerId !== activeId) return;
         e.preventDefault();
         const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-        let moved = false;
-        for (const ev of evs.length ? evs : [e]) moved = addPoint(current.pts, pt(ev)) || moved;
-        if (moved) redraw();
+        const r = canvas.getBoundingClientRect();
+        for (const ev of evs.length ? evs : [e]) if (addPoint(current.pts, pt(ev, r))) drawEnd(current);
       };
-      el.onpointerup = el.onpointercancel = (e) => { if (e.pointerId === activeId) { current = null; activeId = null; onChange(); } };
+      el.onpointerup = el.onpointercancel = (e) => { if (e.pointerId === activeId) { current = null; activeId = null; redraw(); onChange(); } };
       window.onresize = () => { if (canvas && canvas.isConnected) size(); };
     },
     undo() { if (!strokes.length) return; strokes.pop(); if (canvas) redraw(); onChange(); },
